@@ -1,121 +1,123 @@
+<p align="center"><img src="assets/banner.jpg" alt="AI Automation Studio, built in Oracle APEX" width="100%" /></p>
+
 <h1 align="center">AI Automation Studio</h1>
-<p align="center"><b>Show a task once. Get an agent that does it.</b><br/>Record. Build. Approve. Run.</p>
-
-<p align="center"><img src="assets/video/ai-automation-studio.gif" alt="AI Automation Studio demo" width="860" /></p>
-
-<p align="center"><a href="assets/video/ai-automation-studio.mp4"><b>🎬 Watch the full video</b></a> &nbsp;·&nbsp; 84 seconds, no sound</p>
+<p align="center"><b>Build your own AI agents. No code needed.</b><br/>A framework built in <b>Oracle APEX</b>: show a task once, let AI build the agent, approve it and run it.</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/AI-Agents-5A4FCF?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Workflow-Automation-0F766E?style=for-the-badge" />
-  <img src="https://img.shields.io/badge/Human-Approval-2E9E6B?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Built%20in-Oracle%20APEX-C74634?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Oracle-Autonomous%20Database-1F3A63?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/AI-Agents-7A56C8?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Human-Approval-22885C?style=for-the-badge" />
 </p>
+
+<p align="center"><a href="assets/video/ai-automation-studio.mp4"><b>🎬 Watch the full video</b></a> &nbsp;·&nbsp; 88 seconds, no sound</p>
+
+<p align="center"><img src="assets/video/ai-automation-studio.gif" alt="AI Automation Studio demo" width="900" /></p>
 
 > This repository is a **showcase**: overview, pictures and video. The source code is not published.
 >
-> The pictures and the video are **illustrations** of how the application works. The supplier example and all data in them are made up.
+> The pictures and the video are **demo screens**, redrawn to show how the application works. The agents, numbers and companies in them are samples.
 
 ---
 
-## 📌 The problem
-
-Office teams repeat the same clicks every day: open, search, copy, paste, save. Automation can help, but it usually needs a developer who writes a script for each task.
-
 ## 💡 The idea
 
-The person who knows the task shows it **once**. AI turns the recording into an agent. A person approves it, and the agent does the work.
+Your people know the work. They know which page to open, what to type and what to check. Until now, they had to explain it to a developer.
+
+With AI Automation Studio, **they show the task once and get their own agent.**
+
+---
+
+## 🚀 Build your own agent in five steps
+
+### 1. Create it
+Give the agent a name and say what it should do. Then record the task, ask the AI Assistant, or start with an empty flow.
+
+<img src="assets/screenshots/01-create.jpg" alt="Create your agent" width="860" />
+
+### 2. Show the task once
+Work on a live picture of your business system. Every click and every value becomes a step. There is nothing to install, and passwords are not recorded.
+
+<img src="assets/screenshots/02-record.jpg" alt="Show the task once" width="860" />
+
+### 3. Link it to your Excel file
+Choose the Excel column for each value. You show the task for one row, and the agent repeats it for every row.
+
+<img src="assets/screenshots/03-excel.jpg" alt="Link the steps to Excel" width="860" />
+
+### 4. Let AI build it with you
+The AI Assistant reads your recording, asks when something is not clear and writes a plan. You approve the plan, and AI draws the flow. You can change every step.
+
+<img src="assets/screenshots/04-ai-builds.jpg" alt="AI builds the flow" width="860" />
+
+### 5. Test it, then run it
+Test first, with nothing saved. Then run it now or on a schedule, and watch each step live.
+
+<img src="assets/screenshots/05-run.jpg" alt="Run the agent and watch it live" width="860" />
+
+---
+
+## 👔 For leaders: freedom for teams, control for you
+
+| You want | You get |
+|---|---|
+| **Less repeated work** | Teams automate their own daily tasks |
+| **Control** | Only approved versions run |
+| **Visibility** | One dashboard with live status, history and results |
+| **Security** | Roles, encrypted logins and a record of changes |
+| **Predictable AI use** | AI builds the agent. Its ready-made steps run without AI, and monthly AI usage is shown for each user |
+| **Reuse** | One framework for many projects and departments |
+
+<img src="assets/screenshots/06-dashboard.jpg" alt="Dashboard with all agents" width="860" />
+
+---
+
+## 🅰️ For Oracle teams: built in Oracle APEX
+
+APEX is not only the front end here. It is the studio: the dashboard, the flow designer, the recorder screen, the AI chat and the live run are APEX pages.
+
+<img src="assets/screenshots/07-oracle-apex.jpg" alt="How the framework is built with Oracle APEX" width="860" />
+
+| Need | Oracle technology |
+|---|---|
+| **User interface** | Oracle APEX 26.2, with JavaScript and CSS for the drag-and-drop flow |
+| **Business logic** | PL/SQL packages for agents, versions, approvals and access |
+| **Data** | Oracle Autonomous Database: agents, runs, logs, results |
+| **Schedules** | `DBMS_SCHEDULER` |
+| **Results and alerts** | `APEX_MAIL`, with the log and screenshots attached |
+| **Use from other APEX apps** | One PL/SQL call starts an agent |
+
+Two parts work next to APEX:
+
+- **The runner** is a small Python service that does the steps in a browser. It only makes outgoing connections, so it needs no open port.
+- **The AI model** is your choice. The framework supports several providers, including a model on your own server with a compatible API.
 
 ```mermaid
 flowchart LR
-    A["🔴 Record<br/>the task"] --> B["💬 AI makes a plan<br/>and asks questions"]
-    B --> C["🧩 AI draws<br/>the flow"]
-    C --> D["✅ A person<br/>approves"]
-    D --> E["▶️ Run now or<br/>on a schedule"]
-    E --> F["📊 Live view,<br/>log and e-mail"]
-    F -. "change the flow" .-> C
+    U["👤 Your team"] --> A["🅰️ Oracle APEX<br/>build, approve, run, watch"]
+    A <--> D["🗄️ Oracle Autonomous Database<br/>PL/SQL, scheduler, mail"]
+    R["⚙️ Runner"] <-->|"next run, live results"| D
+    R --> S["🏢 Your business<br/>systems"]
+    R -. "while building" .-> M["🧠 AI model"]
 ```
 
-## 🤖 AI builds it. Then its steps run without AI.
-
-| Building the agent | Running the agent |
-|---|---|
-| AI reads the recording, documents and screenshots | The agent follows the approved steps |
-| It writes a plan and asks when something is not clear | The ready-made steps make no AI call |
-| It creates the flow | The same steps run in the same order each time |
-
-A step can also call AI when a task needs it, but this is a choice and not the default.
-
-## ✨ Features
-
-### 🔴 Record
-- Work on a live picture of the target system, with nothing to install on your computer
-- Each click or typed value becomes a step with a picture
-- Passwords are not recorded. The step uses the saved login
-
-### 🧩 Build
-- An AI Assistant that plans with you in a chat
-- A flow of connected steps that you can add, move, change or delete
-- Ready-made steps for common actions, and custom steps for special cases
-- A choice of AI provider, including models that run on your own server and use a compatible API
-
-### ✅ Control
-- Every version must be approved before it runs
-- A test mode that skips Save and Submit
-- Roles for users, builders and administrators
-- Logins stored encrypted
-- Monthly AI usage for each user
-
-### ▶️ Run
-- On request, on a schedule, or from another application
-- A live view: the current step, the screen and the log
-- When a step fails, the remaining steps are skipped, and an e-mail brings the error, log and screenshot
-
-## 🖼️ The story in pictures
-
-| Record the task | Passwords are not recorded |
-|---|---|
-| ![Recording a task](assets/screenshots/01-record.jpg) | ![Passwords are not recorded](assets/screenshots/02-passwords.jpg) |
-
-| AI makes the plan | AI draws the flow |
-|---|---|
-| ![AI makes the plan](assets/screenshots/03-plan.jpg) | ![AI draws the flow](assets/screenshots/04-flow.jpg) |
-
-| A person approves | The agent runs live |
-|---|---|
-| ![A person approves the agent](assets/screenshots/05-approve.jpg) | ![The agent runs](assets/screenshots/06-live-run.jpg) |
-
-| When a step fails | On request or on a schedule |
-|---|---|
-| ![A failed step and an e-mail](assets/screenshots/07-failure.jpg) | ![Run now or on a schedule](assets/screenshots/08-schedule.jpg) |
-
-## 🧱 How it is built
-
-```mermaid
-flowchart LR
-    U["👤 User<br/>in the browser"] --> W["🖥️ Web application<br/>record, build, approve"]
-    W --> Q["🗄️ Database<br/>agents, runs, logs"]
-    R["⚙️ Runner<br/>works in a browser"] -->|"picks up the next run"| Q
-    R --> T["🏢 Target<br/>system"]
-    R -. "only while building" .-> AI["🧠 AI model"]
-```
-
-The runner makes outgoing connections only, so it needs no open port. It can run on Windows, and it is designed for Linux too.
+---
 
 ## 🎓 Skills shown in this project
 
 | Area | Skills |
 |---|---|
+| **Oracle** | APEX, PL/SQL, Autonomous Database, scheduling, application security |
 | **AI** | Agent design, planning with questions, several AI providers |
-| **Automation** | Browser automation, recording, scheduling, error handling |
-| **Product** | One framework for many projects, simple enough for business users |
-| **Security** | Encrypted logins, roles, approvals, activity history |
+| **Automation** | Recording, browser automation, live monitoring, error handling |
+| **Product** | A complex tool made simple for business users |
 
 ---
 
 ## 👤 Author
 
-**[Subhan319](https://github.com/Subhan319)** · Digital transformation, AI automation and system integration
+**[Subhan319](https://github.com/Subhan319)** · Oracle APEX, digital transformation and AI automation
 
 See also: [AI Supplier Registration](https://github.com/Subhan319/ai-supplier-registration) and [UAE E-Invoicing Readiness](https://github.com/Subhan319/supplier-e-invoicing-showcase).
 
-Which task would you show to an agent first? I am happy to talk about it.
+**Which task would your team turn into an agent first?** I am happy to talk about it.
