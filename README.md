@@ -1,16 +1,17 @@
 <p align="center"><img src="assets/banner.jpg" alt="AI Automation Studio, built in Oracle APEX" width="100%" /></p>
 
 <h1 align="center">AI Automation Studio</h1>
-<p align="center"><b>Build your own AI agents. No code needed.</b><br/>A framework built in <b>Oracle APEX</b>: show a task once, let AI build the agent, approve it and run it.</p>
+<p align="center"><b>Build your own AI agents. No code needed.</b><br/>A framework built in <b>Oracle APEX</b>: show a task once, let AI build the agent, approve it and run it.<br/>Connect many systems. Use a cloud model or a <b>local LLM inside your own network</b>.</p>
 
 <p align="center">
   <img src="https://img.shields.io/badge/Built%20in-Oracle%20APEX-C74634?style=for-the-badge" />
   <img src="https://img.shields.io/badge/Oracle-Autonomous%20Database-1F3A63?style=for-the-badge" />
   <img src="https://img.shields.io/badge/AI-Agents-7A56C8?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Local-LLM%20ready-0F8B9C?style=for-the-badge" />
   <img src="https://img.shields.io/badge/Human-Approval-22885C?style=for-the-badge" />
 </p>
 
-<p align="center"><a href="assets/video/ai-automation-studio.mp4"><b>🎬 Watch the full video</b></a> &nbsp;·&nbsp; 88 seconds, no sound</p>
+<p align="center"><a href="assets/video/ai-automation-studio.mp4"><b>🎬 Watch the full video</b></a> &nbsp;·&nbsp; 2 minutes, no sound</p>
 
 <p align="center"><img src="assets/video/ai-automation-studio.gif" alt="AI Automation Studio demo" width="900" /></p>
 
@@ -28,32 +29,78 @@ With AI Automation Studio, **they show the task once and get their own agent.**
 
 ---
 
-## 🚀 Build your own agent in five steps
+## 🔌 Connect many systems
+
+Save each system once as a connection. An agent can use more than one, so a task can start in one system and finish in another.
+
+<img src="assets/screenshots/01-systems.jpg" alt="Connect many systems to one agent" width="860" />
+
+Connection types: Oracle Fusion, Oracle APEX, web applications, REST and SOAP APIs, databases and SFTP. Every login is stored encrypted.
+
+---
+
+## 🧠 Use a local LLM inside your network
+
+You choose the AI model in a setup screen. No code changes are needed.
+
+<img src="assets/screenshots/02-local-llm.jpg" alt="Set up a local LLM" width="860" />
+
+| Option | When to use it |
+|---|---|
+| **Local LLM** (vLLM, Ollama or another OpenAI-compatible server) | AI requests must stay inside your network |
+| **Azure OpenAI** | Your company already uses Azure |
+| **Claude** (API or Azure AI Foundry) | You prefer Claude models |
+| **Other compatible API** | For example Qwen |
+
+With a local LLM, building an agent does not need an internet AI service. The model should be able to read pictures if you want it to use screenshots.
+
+---
+
+## 🚀 Build your first bot in five steps
+
+The example is a real type of finance task: **change the collector of many customers from an Excel file**.
 
 ### 1. Create it
 Give the agent a name and say what it should do. Then record the task, ask the AI Assistant, or start with an empty flow.
 
-<img src="assets/screenshots/01-create.jpg" alt="Create your agent" width="860" />
+<img src="assets/screenshots/03-create.jpg" alt="Create your agent" width="860" />
 
 ### 2. Show the task once
 Work on a live picture of your business system. Every click and every value becomes a step. There is nothing to install, and passwords are not recorded.
 
-<img src="assets/screenshots/02-record.jpg" alt="Show the task once" width="860" />
+<img src="assets/screenshots/04-record.jpg" alt="Show the task once" width="860" />
 
 ### 3. Link it to your Excel file
 Choose the Excel column for each value. You show the task for one row, and the agent repeats it for every row.
 
-<img src="assets/screenshots/03-excel.jpg" alt="Link the steps to Excel" width="860" />
+<img src="assets/screenshots/05-excel.jpg" alt="Link the steps to Excel" width="860" />
 
 ### 4. Let AI build it with you
 The AI Assistant reads your recording, asks when something is not clear and writes a plan. You approve the plan, and AI draws the flow. You can change every step.
 
-<img src="assets/screenshots/04-ai-builds.jpg" alt="AI builds the flow" width="860" />
+<img src="assets/screenshots/06-ai-builds.jpg" alt="AI builds the flow" width="860" />
 
 ### 5. Test it, then run it
 Test first, with nothing saved. Then run it now or on a schedule, and watch each step live.
 
-<img src="assets/screenshots/05-run.jpg" alt="Run the agent and watch it live" width="860" />
+<img src="assets/screenshots/07-bot-1-customer-collector.jpg" alt="Run the agent and watch it live" width="860" />
+
+---
+
+## 🤖 Two test cases, one framework
+
+<img src="assets/screenshots/09-two-bots.jpg" alt="Two different bots in one framework" width="860" />
+
+| | Customer Collector Bot | Budget Refresh Bot |
+|---|---|---|
+| **Task** | Change the collector of each customer | Refresh the account tree, which needs the budgets closed first |
+| **How it was built** | Recorded once by clicking | Built with AI from notes and pictures |
+| **Input** | An Excel file | The budgets that are in use |
+| **Steps** | Read Excel → sign in → open page → find customer → change collector → save result | Sign in → find budgets → close them → refresh tree → open them again → send e-mail |
+| **Pattern** | The same task for many rows | One long process with waiting and checks |
+| **Result** | A result for each row | A report by e-mail |
+
+<img src="assets/screenshots/08-bot-2-budget-refresh.jpg" alt="Budget Refresh Bot running" width="860" />
 
 ---
 
@@ -66,9 +113,10 @@ Test first, with nothing saved. Then run it now or on a schedule, and watch each
 | **Visibility** | One dashboard with live status, history and results |
 | **Security** | Roles, encrypted logins and a record of changes |
 | **Predictable AI use** | AI builds the agent. Its ready-made steps run without AI, and monthly AI usage is shown for each user |
-| **Reuse** | One framework for many projects and departments |
+| **Data control** | A local LLM can keep AI requests inside your network |
+| **Reuse** | One framework for many systems, projects and departments |
 
-<img src="assets/screenshots/06-dashboard.jpg" alt="Dashboard with all agents" width="860" />
+<img src="assets/screenshots/10-dashboard.jpg" alt="Dashboard with all agents" width="860" />
 
 ---
 
@@ -76,7 +124,7 @@ Test first, with nothing saved. Then run it now or on a schedule, and watch each
 
 APEX is not only the front end here. It is the studio: the dashboard, the flow designer, the recorder screen, the AI chat and the live run are APEX pages.
 
-<img src="assets/screenshots/07-oracle-apex.jpg" alt="How the framework is built with Oracle APEX" width="860" />
+<img src="assets/screenshots/11-oracle-apex.jpg" alt="How the framework is built with Oracle APEX" width="860" />
 
 | Need | Oracle technology |
 |---|---|
@@ -90,7 +138,7 @@ APEX is not only the front end here. It is the studio: the dashboard, the flow d
 Two parts work next to APEX:
 
 - **The runner** is a small Python service that does the steps in a browser. It only makes outgoing connections, so it needs no open port.
-- **The AI model** is your choice. The framework supports several providers, including a model on your own server with a compatible API.
+- **The AI model** is your choice. Use a local LLM inside your network or a cloud provider.
 
 ```mermaid
 flowchart LR
@@ -98,7 +146,7 @@ flowchart LR
     A <--> D["🗄️ Oracle Autonomous Database<br/>PL/SQL, scheduler, mail"]
     R["⚙️ Runner"] <-->|"next run, live results"| D
     R --> S["🏢 Your business<br/>systems"]
-    R -. "while building" .-> M["🧠 AI model"]
+    R -. "while building" .-> M["🧠 Local LLM<br/>or cloud model"]
 ```
 
 ---
